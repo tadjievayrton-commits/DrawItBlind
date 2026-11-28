@@ -3,171 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171323">
+<meta name="theme-color" content="#142629">
 <meta name="description" content="One daily prompt, 30 seconds, and invisible ink. Reveal your drawing and see what the AI judge thinks.">
-<title>Draw It Blind — Daily Drawing Game</title>
+<title>Draw It Blind - Daily Drawing Game</title>
 <style>
-* { box-sizing: border-box; }
-:root { color-scheme: dark; --page: #171323; --panel: #211b30; --edge: #453a58; --text: #fbf7ff; --muted: #c5bad2; --accent: #dcb7ff; --lime: #d9fa93; --ink: #282039; }
-body { margin: 0; color: var(--text); font: 16px/1.5 "Geist", "Segoe UI", system-ui, sans-serif; background: radial-gradient(ellipse at 80% 0%, #34234b, transparent 55%), var(--page); }
-.wrap { width: min(1190px, 100% - 72px); margin-inline: auto; }
+* { box-sizing: border-box; border-radius: 0 !important; }
+:root { color-scheme: dark; --ground: #142629; --panel: #203639; --edge: #45625e; --paper: #f5e9cd; --text: #f6efdb; --muted: #b7cbc2; --mint: #a6dcad; --gold: #f0ba67; --shadow: #0d1c1e; }
+body { margin: 0; color: var(--text); font: 16px/1.55 "Geist", "Segoe UI", system-ui, sans-serif; background: linear-gradient(90deg, #91baaa0d 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(#91baaa0d 1px, transparent 1px) 0 0 / 32px 32px, var(--ground); }
+.wrap { width: min(1160px, 100% - 64px); margin-inline: auto; }
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-a { color: inherit; text-decoration: none; }
-button { cursor: pointer; color: inherit; font: inherit; }
-button:disabled { cursor: default; opacity: .65; }
-:focus-visible { outline: 3px solid #efc1ff; outline-offset: 4px; }
 [hidden] { display: none !important; }
 h1, h2, p { margin: 0; }
-button svg, .brand-icon svg, .tool-label svg, .ink svg, .folder-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.top { border-bottom: 1px solid #a983c22e; background: #1b1527; }
-.top-inner { display: flex; justify-content: space-between; align-items: center; min-height: 66px; gap: 12px; }
-.brand { display: flex; align-items: center; font-size: 21px; font-weight: 850; letter-spacing: -.045em; white-space: nowrap; }
-.brand-icon { display: grid; place-items: center; width: 34px; height: 34px; margin-right: 9px; border-radius: 10px; color: var(--ink); background: var(--accent); transform: rotate(-9deg); }
-.period { color: var(--accent); }
-nav { display: flex; align-items: center; gap: 10px; }
-nav a, nav button { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 650; background: none; border: 1px solid transparent; border-radius: 8px; padding: 7px 11px; }
-nav button svg { width: 17px; height: 17px; }
-nav .nav-active, nav button:hover { border-color: var(--edge); background: #2c233c; }
-.intro { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 25px 4px 22px; min-height: 154px; }
-.kicker, .tool-label, .ink, .canvas-badge, .result > span, .clock { font: 750 12px/1.2 "IBM Plex Mono", Consolas, monospace; letter-spacing: .09em; }
-.kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; color: #e1c6fa; }
-.kicker time { color: var(--muted); font-weight: 550; letter-spacing: .035em; }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 9px #d9fa9380; }
-h1 { font: 900 clamp(38px, 5.7vw, 76px)/1.03 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; letter-spacing: -.073em; margin: 5px 0 7px; }
-h1 span { color: var(--accent); }
-.intro p { color: var(--muted); font-size: 16px; }
-#promptArt { flex: none; width: clamp(78px, 14vw, 147px); margin-right: 8px; transform: rotate(-8deg); filter: drop-shadow(0 5px 0 #0f0a17a0); }
-#promptArt svg { display: block; width: 100%; }
-.studio { background: var(--panel); border: 1px solid var(--edge); border-radius: 19px; box-shadow: 0 12px 44px #09061066; padding: 0 15px; scroll-margin-top: 12px; }
-.toolbar { min-height: 56px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 0 6px; }
-.tool-label, .ink, .clock { display: inline-flex; align-items: center; gap: 8px; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .65; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.top { background: #182b2e; border-bottom: 2px solid var(--edge); }
+.top-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 850; font-size: 21px; white-space: nowrap; letter-spacing: -.035em; }
+.brand-icon { display: grid; place-items: center; width: 31px; height: 30px; background: var(--mint); color: var(--ground); box-shadow: 3px 3px #507967; }
+svg { vertical-align: middle; }
+.brand svg, nav svg, .primary svg, .secondary svg, .tool-label svg, .ink svg, .extra-icon svg, #unlock svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: miter; stroke-linecap: square; flex: none; }
+nav { display: flex; gap: 14px; align-items: center; }
+nav a, nav button { padding: 5px 0; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 14px; font-weight: 650; color: var(--muted); }
+nav button:hover, nav a:hover, nav [aria-current] { color: var(--text); border-bottom-color: var(--mint); }
+.menu { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 6vw, 80px); padding: clamp(30px, 6vw, 76px) 0 28px; }
+.kicker, .tool-label, .ink, .canvas-badge, .result > span, .clock, .menu-note, footer { font: 700 13px/1.3 "IBM Plex Mono", Consolas, monospace; letter-spacing: .06em; }
+.kicker { color: var(--mint); }
+#menu-title { margin: 12px 0 17px; font-size: clamp(66px, 10vw, 142px); }
+h1 { font: 950 clamp(39px, 5.6vw, 76px)/.92 "Archivo Black", "Arial Black", "Segoe UI", sans-serif; letter-spacing: -.08em; }
+h1 span { color: var(--mint); }
+.menu-description { color: var(--muted); max-width: 31ch; font-size: clamp(16px, 2vw, 20px); }
+.menu-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 23px 0 17px; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 13px; font-weight: 790; white-space: nowrap; border: 2px solid var(--shadow); }
+.primary { color: var(--ground); background: var(--gold); box-shadow: inset 0 -4px #b77b3f, 3px 4px var(--shadow); }
+.primary:hover:not(:disabled) { background: #ffd695; }
+.secondary { color: var(--text); background: #2e4a48; border-color: var(--edge); box-shadow: inset 0 -4px #1e3436, 3px 4px var(--shadow); }
+.secondary:hover { background: #3b5b56; }
+.primary:active, .secondary:active { transform: translate(2px, 2px); }
+.menu-note { display: flex; gap: 15px; flex-wrap: wrap; color: var(--muted); }
+.cover-art { display: block; width: 100%; filter: drop-shadow(8px 8px var(--shadow)); }
+.intro { min-height: 132px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 2px; }
+.intro h1 { margin: 8px 0; }
+.intro p, .intro time { color: var(--muted); }
+.intro time { margin-left: 8px; }
+#promptArt { flex: none; width: clamp(66px, 9vw, 106px); }
+#promptArt svg { width: 100%; display: block; }
+.studio { background: var(--panel); border: 2px solid var(--edge); padding: 0 12px; box-shadow: 6px 7px var(--shadow); }
+.toolbar { min-height: 55px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.tool-label, .ink, .clock { display: flex; align-items: center; gap: 7px; }
 .tool-label { color: var(--muted); }
-.ink { justify-self: end; color: var(--accent); }
-.clock { color: var(--lime); font-size: 17px; font-variant-numeric: tabular-nums; }
-.clock.urgent { color: #ffacbe; }
-.clock svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.clock .track { opacity: .24; }
-#clock-ring { stroke-dasharray: 100; transform: rotate(-90deg); transform-origin: center; }
-.paper { position: relative; height: clamp(340px, 54svh, 700px); overflow: hidden; border-radius: 12px; color: var(--ink); background: radial-gradient(circle, #a992b66c 1px, transparent 1.25px) center / 19px 19px, #fff9ee; }
-.paper[data-mode="playing"] { box-shadow: inset 0 0 0 2px #dbc2ff; }
+.ink { justify-self: end; color: var(--mint); }
+.clock { color: var(--mint); font-size: 16px; font-variant-numeric: tabular-nums; }
+.clock.urgent { color: #ffac92; }
+.timer-track { display: block; width: 64px; height: 9px; border: 1px solid currentColor; background: var(--ground); }
+#clock-fill { display: block; height: 100%; background: currentColor; transform: scaleX(1); transform-origin: left center; }
+.paper { position: relative; height: clamp(340px, 54svh, 700px); overflow: hidden; border: 2px solid var(--shadow); background: linear-gradient(90deg, #ac9d792e 1px, transparent 1px) center / 20px 20px, linear-gradient(#ac9d792e 1px, transparent 1px) center / 20px 20px, var(--paper); color: #273c36; }
+.paper[data-mode="playing"] { border-color: var(--gold); }
 canvas { display: block; width: 100%; height: 100%; }
 .paper[data-mode="playing"] canvas { touch-action: none; cursor: crosshair; }
-.corner { position: absolute; z-index: 1; width: 18px; height: 18px; border: solid #6f5a83; pointer-events: none; }
-.tl { top: 13px; left: 13px; border-width: 2px 0 0 2px; } .tr { top: 13px; right: 13px; border-width: 2px 2px 0 0; }
-.bl { bottom: 13px; left: 13px; border-width: 0 0 2px 2px; } .br { bottom: 13px; right: 13px; border-width: 0 2px 2px 0; }
+.corner { position: absolute; z-index: 1; width: 17px; height: 17px; border: solid #5f7768; pointer-events: none; }
+.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; } .tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; } .br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
 .idle { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; }
-.pencilpic { width: min(212px, 52vw); height: 124px; filter: drop-shadow(0 5px 0 #9a7dab24); }
-.idle strong { font-size: clamp(20px, 3.4vw, 31px); letter-spacing: -.045em; font-weight: 850; }
-.idle small { color: #63566d; font-size: 15px; margin-top: 3px; }
-.canvas-badge, .result { position: absolute; top: 20px; right: 20px; border: 1px solid #a393b5; border-radius: 8px; padding: 7px 10px; background: #f3e7ff; pointer-events: none; }
-.result { display: grid; gap: 1px; text-align: center; background: var(--lime); border-color: #7f9453; }
-.result strong { font-size: 24px; letter-spacing: -.045em; line-height: 1.12; }
-.controls { display: flex; align-items: center; justify-content: space-between; gap: 13px; padding: 12px 4px; min-height: 71px; }
-.status { color: var(--muted); font-size: 14px; }
-#best { color: var(--lime); font-size: 13px; }
-.actions { display: flex; align-items: center; gap: 8px; }
-.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 15px; min-height: 43px; border-radius: 9px; font-weight: 780; white-space: nowrap; }
-.primary { color: #1e2716; background: var(--lime); border: 1px solid #c4ec77; }
-.primary:hover:not(:disabled) { background: #e8ffba; }
-.secondary { border: 1px solid #695583; background: #302442; }
-.secondary:hover { background: #493664; }
-.extras { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; margin-top: 16px; }
-.extra { display: flex; align-items: flex-start; gap: 13px; border: 1px solid var(--edge); border-radius: 14px; padding: 16px; background: #211b30; }
-.extra-icon { display: grid; place-items: center; width: 41px; height: 41px; flex: none; background: #352548; border-radius: 10px; }
-.extra-icon svg { width: 22px; height: 22px; color: var(--accent); }
-.folder-icon { background: #423331; }
-.folder-icon svg { color: #ffd58c; }
-.extra h2, #modal h2 { font-size: 19px; letter-spacing: -.025em; }
-.extra p { color: var(--muted); font-size: 14px; }
-#unlock { padding: 0; margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: #ffe0a4; font-size: 14px; font-weight: 700; }
-#unlock:hover { text-decoration: underline; }
-#unlock svg { width: 15px; height: 15px; }
-footer { display: flex; justify-content: space-between; gap: 12px; padding: 17px 0; font-size: 13px; color: var(--muted); }
-footer a { font-weight: 800; }
-dialog { width: min(440px, 100% - 32px); color: var(--text); background: var(--panel); border: 1px solid #6c5586; border-radius: 15px; padding: 22px; }
-dialog::backdrop { background: #0a0716c9; }
-#modal h2 { font-size: 30px; margin: 6px 0; }
-#modal p { color: var(--muted); }
-#modal .fine { font-size: 14px; }
-#close { float: right; background: #332642; border: 1px solid var(--edge); border-radius: 8px; width: 34px; height: 34px; font-size: 23px; line-height: 1; }
+.idle svg { width: clamp(108px, 18vw, 170px); margin-bottom: 12px; }
+.idle strong { font-size: 25px; font-weight: 850; letter-spacing: -.04em; }
+.idle small { font-size: 15px; }
+.canvas-badge, .result { position: absolute; top: 17px; right: 17px; padding: 7px 10px; background: var(--mint); border: 2px solid #395b4a; box-shadow: 3px 3px #395b4a; pointer-events: none; }
+.result { display: grid; text-align: center; }
+.result strong { font-size: 23px; line-height: 1.15; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0 14px; }
+.status { font-size: 14px; color: var(--muted); }
+#best { color: var(--mint); font-size: 13px; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+.extra { display: flex; gap: 14px; align-items: flex-start; background: var(--panel); border: 2px solid var(--edge); padding: 15px; }
+.extra-icon { width: 35px; height: 35px; display: grid; place-items: center; background: #2e4a48; color: var(--mint); flex: none; }
+.folder-icon { color: var(--gold); }
+.extra h2 { font-size: 18px; }
+.extra p, #modal p { color: var(--muted); font-size: 15px; }
+#unlock { padding: 0; margin-top: 5px; border: 0; border-bottom: 1px solid var(--gold); background: none; color: var(--gold); font-size: 14px; }
+#unlock svg { width: 14px; }
+footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; padding: 14px 0 20px; border-top: 1px solid var(--edge); color: var(--muted); letter-spacing: 0; }
+dialog { color: var(--text); width: min(430px, 100% - 28px); padding: 20px; border: 2px solid var(--edge); background: var(--panel); box-shadow: 6px 6px var(--shadow); }
+dialog::backdrop { background: #081419ce; }
+#modal h2 { font-size: 29px; margin: 2px 0 5px; }
+#modal .fine { font-size: 13px; }
+#close { float: right; width: 33px; height: 33px; border: 2px solid var(--edge); background: var(--ground); font-size: 23px; line-height: 1; }
 #archiveList { list-style: none; padding: 0; }
-.archive-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--edge); }
+.archive-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--edge); }
 @media (max-width: 680px) {
-  .wrap { width: calc(100% - 26px); }
-  .top-inner { min-height: 57px; }
-  .brand { font-size: 18px; }
-  .brand-icon { width: 28px; height: 28px; margin-right: 7px; }
-  nav { gap: 2px; } nav a, nav button { padding: 5px 6px; font-size: 13px; }
-  nav button svg { width: 14px; }
-  .intro { min-height: 120px; padding: 18px 2px 16px; }
-  h1 { font-size: clamp(33px, 8.4vw, 53px); }
-  .intro p { font-size: 14px; }
-  #promptArt { width: 78px; margin: 0; }
-  .studio { padding-inline: 8px; border-radius: 13px; }
-  .toolbar { min-height: 45px; padding-inline: 2px; gap: 6px; }
-  .tool-label, .ink { font-size: 10px; letter-spacing: 0; gap: 3px; }
-  .tool-label svg, .ink svg { width: 15px; height: 15px; }
-  .clock { font-size: 15px; gap: 4px; }
-  .clock svg { width: 25px; height: 25px; }
-  .paper { height: clamp(280px, 53svh, 450px); }
-  .controls { align-items: stretch; flex-direction: column-reverse; gap: 7px; text-align: center; padding: 8px 1px 10px; }
-  .actions > * { flex: 1; font-size: 14px; padding-inline: 6px; }
-  .status { font-size: 13px; }
-  .extras { grid-template-columns: 1fr; gap: 9px; }
+  .wrap { width: calc(100% - 26px); } .top-inner { min-height: 55px; } .brand { font-size: 18px; } .brand-icon { width: 25px; height: 25px; }
+  nav { gap: 10px; } nav a, nav button { font-size: 13px; } nav button svg { display: none; }
+  .menu { grid-template-columns: 1fr; gap: 20px; padding: 30px 0 12px; } #menu-title { font-size: clamp(62px, 14vw, 102px); } .cover-art { width: min(100%, 440px); justify-self: center; }
+  .intro { min-height: 102px; padding: 13px 0; } h1 { font-size: clamp(31px, 8vw, 53px); } .intro p { font-size: 13px; }
+  .studio { padding-inline: 6px; box-shadow: 3px 4px var(--shadow); } .toolbar { min-height: 43px; gap: 4px; }
+  .tool-label, .ink { font-size: 10px; letter-spacing: 0; gap: 4px; } .tool-label svg, .ink svg { width: 13px; }
+  .clock { font-size: 14px; gap: 4px; } .timer-track { width: 26px; } .paper { height: clamp(265px, 54svh, 480px); }
+  .controls { flex-direction: column-reverse; align-items: stretch; text-align: center; gap: 7px; } .actions > * { flex: 1; font-size: 14px; padding-inline: 5px; }
+  .extras { grid-template-columns: 1fr; gap: 9px; } footer { font-size: 12px; }
 }
-@media (max-width: 370px) { nav a { display: none; } .kicker time { font-size: 10px; } #promptArt { width: 66px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+@media (max-width: 345px) { nav button { display: none; } .timer-track { display: none; } }
 </style>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="spark" viewBox="0 0 40 40"><path d="M19 2l5 13 13 4-13 5-5 14-4-14L2 19l13-4z" fill="currentColor" stroke="#221b28" stroke-width="2.3" stroke-linejoin="round"/></symbol>
-<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="pen" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></symbol>
-<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9v12H3z"/></symbol>
-<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></symbol>
-<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 14v-4h4V6h12v4h4v4h-4v4H6v-4z"/><path d="M10 10h4v4h-4z"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M3 21v-6L16 2l6 6L9 21zM13 5l6 6"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 5h8l3 3h9v12H2z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V4h8v6m-4 4v3"/></symbol>
+<symbol id="play-icon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="help-icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 9V7h6v4h-3v3m0 2v2"/></symbol>
 </defs></svg>
 <header class="top"><div class="wrap top-inner">
-  <a class="brand" href="./"><span class="brand-icon"><svg><use href="#eye"/></svg></span> Draw It Blind<span class="period">.</span></a>
-  <nav aria-label="Main navigation"><a href="#game" class="nav-active">Daily game</a><button type="button" id="archiveNav"><svg><use href="#folder"/></svg> Archive</button></nav>
+  <a class="brand" href="#menu"><span class="brand-icon"><svg><use href="#eye"/></svg></span> Draw It Blind.</a>
+  <nav aria-label="Main navigation"><a id="nav-menu" href="#menu" aria-current="page">Menu</a><a id="nav-play" href="#play">Play</a><button type="button" id="archiveNav"><svg><use href="#folder"/></svg> Archive</button></nav>
 </div></header>
 <main class="wrap">
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="menu-copy">
+    <p class="kicker">THE DAILY DRAWING GAME</p>
+    <h1 id="menu-title" tabindex="-1">Draw It<br><span>Blind.</span></h1>
+    <p class="menu-description">Draw with invisible ink. Find out what you made when the timer stops.</p>
+    <div class="menu-actions">
+      <a class="primary" href="#play"><svg><use href="#play-icon"/></svg> Play daily challenge</a>
+      <button type="button" class="secondary" id="menuArchive"><svg><use href="#folder"/></svg> Prompt archive</button>
+    </div>
+    <p class="menu-note"><time id="menu-date"></time><span id="menu-best" hidden></span></p>
+  </div>
+  <svg class="cover-art" viewBox="0 0 420 354" aria-hidden="true">
+    <defs><pattern id="iso-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 16 8 32 16M0 32 16 24 32 32M0 0 16 8 32 0M0 16 16 24 32 16" fill="none" stroke="#35494c"/></pattern></defs>
+    <path d="M16 16h388v322H16z" fill="#1b3034"/>
+    <path d="M16 16h388v322H16z" fill="url(#iso-grid)"/>
+    <path d="m35 252 157 78 194-97-157-78z" fill="#0d2023" opacity=".7"/>
+    <path d="M48 220 182 287 182 309 48 242z" fill="#587368"/>
+    <path d="M182 287 369 193 369 216 182 309z" fill="#384f4a"/>
+    <path d="M48 220 235 126 369 193 182 287z" fill="#567d72" stroke="#101e20" stroke-width="3"/>
+    <path d="M64 205 183 265 183 286 64 226z" fill="#d3c19a"/>
+    <path d="M183 265 347 183 347 204 183 286z" fill="#aa9878"/>
+    <path d="M64 205 228 123 347 183 183 265z" fill="#f5e9cd" stroke="#151f22" stroke-width="3"/>
+    <path d="m82 214 164-82m-142 93 164-82m-142 93 164-82m-142 93 164-82m-142 93 164-82M85 195l119 60m-98-70 119 59m-98-70 119 60m-98-70 119 59m-98-70 119 60m-98-70 119 59m-98-70 119 60" fill="none" stroke="#d0c6a7" stroke-width="1"/>
+    <path d="m151 218 17 8 20-10-17-8zm42-21 17 8 20-10-17-8zm42-21 17 8 20-10-17-8z" fill="#5d8878"/>
+    <path d="m143 167 35 17 123-62-34-17z" fill="#183335" opacity=".3"/>
+    <path d="m106 156 24 12 27-13-24-12z" fill="#ecd9a9"/>
+    <path d="M106 156v16l24 12v-16z" fill="#b59b68"/>
+    <path d="M130 168v16l27-13v-16z" fill="#907648"/>
+    <path d="m93 162 13-6 24 12-13 7-24-12z" fill="#17272a"/>
+    <path d="m133 143 24 12 129-65-24-12z" fill="#f0ba67"/>
+    <path d="M157 155v16L286 106V90z" fill="#b76e47"/>
+    <path d="m145 149 129-65 5 2-129 65z" fill="#ffe3a3"/>
+    <path d="m262 78 24 12 15-8-24-12z" fill="#deece4"/>
+    <path d="M286 90v16l15-8V82z" fill="#838f89"/>
+    <path d="m277 70 24 12 32-16-24-12z" fill="#ffab95"/>
+    <path d="M301 82v16l32-16V66z" fill="#bf675c"/>
+    <path d="M42 69h13V56h13v13h13v13H68v13H55V82H42zM340 137h10v-10h10v10h10v10h-10v10h-10v-10h-10z" fill="#91c8aa"/>
+    <path d="M347 47h14v14h-14zM105 104h8v8h-8zM368 275h13v13h-13z" fill="#f0ba67"/>
+  </svg>
+</section>
+<div id="play-screen" hidden>
   <section class="intro" aria-labelledby="promptTitle">
-    <div class="intro-text"><div class="kicker"><span class="pulse"></span> DAILY CHALLENGE <time id="date"></time></div>
-    <h1 id="promptTitle">Draw a <span>ghost.</span></h1>
-    <p>30 seconds. Invisible ink. How close can you get?</p></div>
+    <div class="intro-text"><div class="kicker">DAILY CHALLENGE <time id="date"></time></div>
+    <h1 id="promptTitle" tabindex="-1">Draw a <span>ghost.</span></h1>
+    <p>You have 30 seconds. Your lines stay hidden.</p></div>
     <div id="promptArt" aria-hidden="true"></div>
   </section>
   <section class="studio" id="game" aria-label="Drawing game">
     <div class="toolbar">
       <div class="tool-label"><svg><use href="#pen"/></svg> <span>Drawing board</span></div>
-      <div class="clock" id="clock"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="track" cx="16" cy="16" r="12"/><circle id="clock-ring" cx="16" cy="16" r="12" pathLength="100"/><path d="M16 10v6l4 2"/></svg><span id="timer" aria-label="30 seconds remaining">00:30</span></div>
+      <div class="clock" id="clock"><span class="timer-track" aria-hidden="true"><span id="clock-fill"></span></span><span id="timer" aria-label="30 seconds remaining">00:30</span></div>
       <div class="ink"><svg><use href="#eye"/></svg><span>Invisible ink</span></div>
     </div>
     <div class="paper" id="paper" data-mode="ready">
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
       <canvas id="canvas" aria-label="Drawing canvas. Use a mouse, finger or pen."></canvas>
       <div class="idle" id="idle">
-        <svg class="pencilpic" viewBox="0 0 175 100" aria-hidden="true"><path d="M16 77q-11 15 20 12t28-14q-1-12-15-4t23 16q13 3 21-3" fill="none" stroke="#998da3" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><g transform="rotate(35 103 49)" stroke="#251c2b" stroke-width="3" stroke-linejoin="round"><path d="M93 16q0-6 6-6h9q6 0 6 6v55l-10 19-11-19z" fill="#ff94b7"/><path d="M93 24h21v9H93z" fill="#d9b5ed"/><path d="m93 71 6 2 5-3 5 3 5-2-10 19z" fill="#ffe3b5"/><path d="m101 84 3 6 3-6z" fill="#29212e"/><path d="M99 34v36" stroke-width="2"/></g><use href="#spark" x="135" y="15" width="18" height="18" color="#ffd86c"/><path d="m66 25-6-3m11-3-2-7" stroke="#29212e" stroke-width="2.5" stroke-linecap="round"/></svg>
-        <strong>Your blank canvas</strong>
-        <small>Press start when you're ready.</small>
+        <svg viewBox="0 0 110 73" aria-hidden="true"><path d="M9 55h11v-7h11v-7h10" fill="none" stroke="#728778" stroke-width="3" stroke-dasharray="4 3"/><path d="m25 43 14-7 10 5-14 7z" fill="#263c35"/><path d="m39 36 15-8 10 5-15 8z" fill="#e4ce9e"/><path d="m54 28 31-16 10 5-31 16z" fill="#f0ba67"/><path d="M64 33v9l31-16v-9z" fill="#b5744b"/><path d="m85 12 10-5 10 5-10 5z" fill="#efa591"/><path d="M95 17v9l10-5v-9z" fill="#bd6357"/><path d="M49 41v9l15-8v-9z" fill="#b29466"/><path d="m35 48 14-7v9l-14 7z" fill="#293c36"/></svg>
+        <strong>Ready to draw?</strong>
       </div>
       <span class="canvas-badge" id="live" hidden>INK HIDDEN</span>
       <div class="result" id="score" hidden><span>AI SCORE</span><strong id="score-value"></strong></div>
     </div>
     <div class="controls">
-      <div class="status"><p id="status" role="status">Your sketch stays hidden until the reveal.</p><p id="best" hidden></p></div>
+      <div class="status"><p id="status" role="status">Click Start drawing to begin.</p><p id="best" hidden></p></div>
       <div class="actions"><button type="button" id="share" class="secondary" hidden>Share scorecard</button><button type="button" id="action" class="primary"><svg><use href="#pen"/></svg><span>Start drawing</span></button></div>
     </div>
   </section>
   <div class="extras">
-    <section class="extra"><div class="extra-icon guide-icon"><svg viewBox="0 0 40 40"><use href="#spark"/></svg></div><div><h2>How to play</h2><p>Draw the daily prompt with your mouse, finger or pen. Reveal early or let the timer run out. The AI scores your sketch out of 10.</p></div></section>
-    <section class="extra"><div class="extra-icon folder-icon"><svg><use href="#folder"/></svg></div><div><h2>Prompt archive</h2><p>Replay past challenges with a one-time unlock.</p><button type="button" id="unlock"><svg><use href="#lock"/></svg> Unlock for £1.99</button></div></section>
+    <section class="extra"><div class="extra-icon guide-icon"><svg><use href="#help-icon"/></svg></div><div><h2>How to play</h2><p>Draw the daily prompt with your mouse, finger or pen. Reveal early or let the timer run out. The AI scores your sketch out of 10.</p></div></section>
+    <section class="extra"><div class="extra-icon folder-icon"><svg><use href="#folder"/></svg></div><div><h2>Prompt archive</h2><p>Replay past challenges with a one-time unlock.</p><button type="button" id="unlock"><svg><use href="#lock"/></svg> Unlock for �1.99</button></div></section>
   </div>
-  <footer><a href="./">Draw It Blind.</a><span>New prompt at midnight UTC</span></footer>
+</div>
+  <footer><a href="#menu">Draw It Blind.</a><span>New prompt at midnight UTC</span></footer>
 </main>
-<dialog id="modal" aria-labelledby="archiveTitle"><button type="button" id="close" aria-label="Close archive">×</button><div class="kicker">ARCHIVE PREVIEW</div><h2 id="archiveTitle">Prompt archive</h2><p>Past challenges will be available with a one-time £1.99 unlock.</p><ul id="archiveList"></ul><p class="fine">Coming soon. Payments are disabled.</p></dialog>
+<dialog id="modal" aria-labelledby="archiveTitle"><button type="button" id="close" aria-label="Close archive">x</button><div class="kicker">ARCHIVE PREVIEW</div><h2 id="archiveTitle">Prompt archive</h2><p>Past challenges will be available with a one-time �1.99 unlock.</p><ul id="archiveList"></ul><p class="fine">Coming soon. Payments are disabled.</p></dialog>
 <script>/* Small, offline nearest-neighbour sketch recogniser. Each example is a
    labelled, procedurally varied line drawing. Distances compare ink in both
    directions so a scribble covering the target cannot earn a perfect match. */
@@ -321,16 +349,34 @@ const dayMs = 86400000;
 const firstDay = Date.UTC(2026, 10, 28);
 const duration = 30000;
 const dateLabel = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',timeZone:'UTC'});
-const pictures = {
- ghost:'<path d="M31 80q10-17 9-37 0-24 22-28 24-3 29 20 2 16 14 25 4 4-1 7l-10 0q-2 18-11 10l-7-5q-7 18-16 6l-4-5q-10 14-15 4l-3-3q-11 13-7 6z"/><g fill="#2b2232" stroke="none"><ellipse cx="59" cy="42" rx="3.7" ry="6"/><ellipse cx="76" cy="40" rx="3.7" ry="6"/><ellipse cx="68" cy="54" rx="3" ry="3.9"/></g><path d="m49 51 5-1m27-3 5-1" stroke="#f5a6c0" stroke-width="4"/>',
- cat:'<path d="M30 64l2-43 20 13q12-5 23 0l21-15-1 43q-3 27-33 27T30 64z"/><path d="m46 53 3 1m28-1 3-1m-21 9 5 4 5-5m-6 6q-3 9-9 5m9-5q2 8 8 5" fill="none"/>',
- house:'<path d="M34 47l30-26 30 26v38H34z" fill="#f9ca98"/><path d="m24 50 39-36 39 34-7 6-32-28-32 30z" fill="#fb94ae"/><path d="M56 85V64h15v21M40 53h10v10H40z"/>',
- fish:'<path d="M30 52q33-42 57-8l19-14-1 40-19-12Q59 93 30 52z" fill="#ffbd91"/><circle cx="48" cy="48" r="3" fill="#29202a"/><path d="M60 39q11 13 0 27" fill="none"/>',
- tree:'<path d="M57 56h14v32H57z" fill="#c59368"/><path d="M39 65q-20-8-7-27 2-16 19-15 17-22 32 0 23 2 18 23 6 24-20 22z" fill="#a9d39d"/>',
- rocket:'<path d="m49 65-15 5 7-21 15-4m15 18 5 17 13-22-6-12" fill="#fb9db8"/><path d="M46 61q7-33 46-45 1 35-29 57z"/><circle cx="72" cy="39" r="8" fill="#b9a3ee"/><path d="m46 70-8 16 17-10" fill="#ffcb58"/>',
- mushroom:'<path d="m55 55-4 21q10 16 27 3l-6-25z"/><path d="M26 55q2-31 34-39 29-4 44 33-25 17-78 6z" fill="#ff99af"/><circle cx="51" cy="42" r="5"/><circle cx="76" cy="32" r="5"/>',
- umbrella:'<path d="M61 48v26q0 17 13 12 5-2 4-9" fill="none"/><path d="M23 54q6-31 39-37 33 3 40 36-10-7-20 0-11-9-20 0-11-8-21 0-9-7-18 1z" fill="#ffb1c6"/>'
+const sprites = {
+  ghost: ['...WWW...','..WWWWW..','.WWWWWWW.','.WWDWDWW.','.WWWWWWW.','WWWWWWWWW','W.W.W.W.W'],
+  cat: ['C.....C','CC...CC','CCCCCCC','CDCCCDC','CCCCCCC','.CCPCC.','..CCC..'],
+  house: ['....R....','...RRR...','..RRRRR..','.RRRRRRR.','RRRRRRRRR','..WDWWW..','..WWWDD..','..WWWDD..'],
+  fish: ['...CCC..C','..CCCCC.C','.CDCCCCCC','CCCCCCCCC','.CCCCCC.C','..CCCC..C'],
+  tree: ['...GGG...','..GGGGG..','.GGGGGGG.','GGGGGGGGG','.GGGGGGG.','...BBB...','...BBB...'],
+  rocket: ['...R...','..RWR..','..WDW..','..WDW..','..WWW..','.RWWWR.','RRWWWRR','...C...','..CR...'],
+  mushroom: ['..RRRRR..','.RWRRWRR.','RRWRRWRRR','RRRRRRRRR','...WWW...','...WWW...','..WWWWW..'],
+  umbrella: ['...CCCC...','..CCCCCC..','.CCCCCCCC.','CCCCCCCCCC','....D.....','....D.....','....D..D..','....DDDD..']
 };
+const blockColors = { W:'#f5ead0',D:'#2b483f',C:'#f1be73',P:'#e6a992',R:'#e0927a',G:'#a0d1a4',B:'#b08763' };
+function voxelSprite(name) {
+  const rows = sprites[name];
+  const cell = 8;
+  const width = Math.max(...rows.map(row => row.length)) * cell;
+  const depth = 3;
+  let shadows = '', faces = '';
+  for (let y = 0; y < rows.length; y++) {
+    for (let x = 0; x < rows[y].length; x++) {
+      const color = blockColors[rows[y][x]];
+      if (!color) continue;
+      const left = x * cell, top = y * cell;
+      shadows += '<rect x="' + (left + depth) + '" y="' + (top + depth) + '" width="8" height="8" fill="#3d645e"/>';
+      faces += '<rect x="' + left + '" y="' + top + '" width="8" height="8" fill="' + color + '"/><path d="M' + left + ' ' + top + 'h8v1h-8z" fill="white" opacity=".17"/>';
+    }
+  }
+  return '<svg viewBox="0 0 ' + (width + depth) + ' ' + (rows.length * cell + depth) + '" aria-hidden="true" shape-rendering="crispEdges">' + shadows + faces + '</svg>';
+}
 const canvas = $('canvas');
 const ctx = canvas.getContext('2d');
 const action = $('action');
@@ -359,21 +405,28 @@ function syncPrompt() {
   $('date').textContent = dateLabel.format(stamp);
   $('promptTitle').firstChild.nodeValue = subject === 'umbrella' ? 'Draw an ' : 'Draw a ';
   $('promptTitle').querySelector('span').textContent = subject + '.';
-  $('promptArt').innerHTML = '<svg viewBox="0 0 130 100"><g transform="rotate(9 65 51)" stroke="#302437" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="#fffcf5">' + pictures[subject] + '</g><use href="#spark" x="10" y="18" width="19" height="19" color="#e3bdff"/><use href="#spark" x="105" y="62" width="15" height="15" color="#d9fa93"/><path d="m105 30 7-6m-4 13 8-1" stroke="#dcb7ff" stroke-width="2.3" stroke-linecap="round"/></svg>';
+  $('promptArt').innerHTML = voxelSprite(subject);
   showBest();
 }
 
-function showBest(score) {
+function showBest(score, date = roundDate, id = 'best') {
   // Storage may be disabled in private browsers or local file previews.
   let best = score;
   try {
-    const key = 'draw-it-blind:best:' + roundDate;
+    const key = 'draw-it-blind:best:' + date;
     const stored = localStorage.getItem(key);
     if (stored !== null) best = Math.max(Number(stored), score ?? 0);
     if (score !== undefined && Number.isFinite(best)) localStorage.setItem(key, String(best));
   } catch {}
-  $('best').hidden = !Number.isFinite(best);
-  $('best').textContent = Number.isFinite(best) ? 'Daily best · ' + best + '/10' : '';
+  $(id).hidden = !Number.isFinite(best);
+  $(id).textContent = Number.isFinite(best) ? 'Daily best � ' + best + '/10' : '';
+}
+
+function refreshMenu() {
+  const today = new Date().toISOString().slice(0, 10);
+  $('menu-date').dateTime = today;
+  $('menu-date').textContent = 'Today � ' + dateLabel.format(Date.parse(today));
+  showBest(undefined, today, 'menu-best');
 }
 
 function fit() {
@@ -390,7 +443,7 @@ function paint(fraction) {
   const width = canvas.width, height = canvas.height;
   const lineWidth = 3.6 * Math.min(width / drawingWidth, height / drawingHeight);
   ctx.lineWidth = lineWidth;
-  ctx.strokeStyle = ctx.fillStyle = '#302439';
+  ctx.strokeStyle = ctx.fillStyle = '#273c36';
   ctx.lineCap = ctx.lineJoin = 'round';
   let count = Math.ceil(strokes.reduce((sum, stroke) => sum + stroke.length, 0) * fraction);
   for (const stroke of strokes) {
@@ -449,7 +502,7 @@ function updateClock(remaining) {
   const seconds = Math.ceil(remaining / 1000);
   $('timer').textContent = '00:' + String(seconds).padStart(2, '0');
   $('timer').setAttribute('aria-label', seconds + ' seconds remaining');
-  $('clock-ring').style.strokeDashoffset = String(100 * (1 - remaining / duration));
+  $('clock-fill').style.transform = 'scaleX(' + remaining / duration + ')';
   $('clock').classList.toggle('urgent', seconds <= 7 && mode === 'playing');
 }
 
@@ -485,8 +538,8 @@ function finish() {
   updateClock(0);
   $('live').hidden = true;
   action.disabled = true;
-  button('Revealing…', 'eye');
-  $('status').textContent = 'Judging your sketch…';
+  button('Revealing.', 'eye');
+  $('status').textContent = 'Judging your sketch.';
   const drawing = strokes.map(stroke => stroke.map(({x, y}) => ({x:x * drawingWidth, y:y * drawingHeight})));
   try { result = BlindJudge.grade(subject, drawing); }
   catch (error) { console.error('Sketch grading failed', error); result = null; }
@@ -526,26 +579,26 @@ share.addEventListener('click', async () => {
   card.width = 1000;
   card.height = 830;
   const art = card.getContext('2d');
-  art.fillStyle = '#211b30';
+  art.fillStyle = '#203639';
   art.fillRect(0, 0, 1000, 830);
-  art.fillStyle = '#dcb7ff';
+  art.fillStyle = '#a6dcad';
   art.font = 'bold 56px sans-serif';
   art.fillText('Draw It Blind.', 45, 81);
-  art.fillStyle = '#fff9ee';
+  art.fillStyle = '#f5e9cd';
   art.fillRect(40, 111, 920, 527);
   const scale = Math.min(878 / canvas.width, 485 / canvas.height);
   const width = canvas.width * scale, height = canvas.height * scale;
   art.drawImage(canvas, (1000 - width) / 2, 374.5 - height / 2, width, height);
   art.font = 'bold 41px sans-serif';
   art.fillText(round.subject[0].toUpperCase() + round.subject.slice(1), 44, 712);
-  art.fillStyle = '#d9fa93';
+  art.fillStyle = '#f0ba67';
   art.textAlign = 'right';
   art.fillText(round.score.toFixed(1) + ' / 10', 957, 712);
-  art.fillStyle = '#dcb7ff';
+  art.fillStyle = '#a6dcad';
   art.font = '24px monospace';
   art.fillText(round.date, 957, 774);
   art.textAlign = 'left';
-  if (location.protocol === 'https:') art.fillText(location.host + location.pathname, 44, 774);
+  if (location.protocol === 'https:') art.fillText(location.host + location.pathname, 44, 774, 685);
   const blob = await new Promise(resolve => card.toBlob(resolve));
   if (!blob) { $('status').textContent = 'Could not create the scorecard. Try again.'; return; }
   const file = new File([blob], 'draw-it-blind-' + round.date + '.png', {type:'image/png'});
@@ -583,6 +636,7 @@ function openArchive() {
   modal.showModal();
 }
 $('unlock').addEventListener('click', openArchive);
+$('menuArchive').addEventListener('click', openArchive);
 $('archiveNav').addEventListener('click', openArchive);
 $('close').addEventListener('click', () => modal.close());
 modal.addEventListener('click', event => {
@@ -590,11 +644,29 @@ modal.addEventListener('click', event => {
   const rect = modal.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
 });
-syncPrompt();
+function showScreen(moveFocus = false) {
+  const playingScreen = location.hash === '#play' || location.hash === '#game';
+  $('menu').hidden = playingScreen;
+  $('play-screen').hidden = !playingScreen;
+  for (const [id, active] of [['nav-menu', !playingScreen], ['nav-play', playingScreen]]) {
+    if (active) $(id).setAttribute('aria-current', 'page');
+    else $(id).removeAttribute('aria-current');
+  }
+  if (mode === 'ready') syncPrompt();
+  if (playingScreen) fit();
+  else refreshMenu();
+  if (moveFocus) {
+    window.scrollTo(0, 0);
+    $(playingScreen ? 'promptTitle' : 'menu-title').focus({preventScroll:true});
+  }
+}
+window.addEventListener('hashchange', () => showScreen(true));
+showScreen();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   if (mode === 'playing') tick();
   if (mode === 'ready') syncPrompt();
+  if (!$('menu').hidden) refreshMenu();
 });
 </script>
 </body>
