@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f9e9f2"><title>Draw It Blind — Daily drawing game</title><style>*{box-sizing:border-box}:root{--ink:#261e2b;--pink:#ff96bd;--lav:#ccb0ed;--paper:#fffcf7}body{margin:0;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;background-color:#fcf0f5;background-image:linear-gradient(#ddaec039 1px,transparent 1px),linear-gradient(90deg,#ddaec039 1px,transparent 1px);background-size:26px 26px}.defs{position:absolute;width:0;height:0;overflow:hidden}header{background:var(--paper);border-bottom:2px solid var(--ink)}.header-inner,main{max-width:1136px;margin:auto;padding:0 32px}.header-inner{height:69px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:1000;font-size:25px;letter-spacing:-1.6px}.brand>svg{width:42px;height:38px;margin-right:8px}.brand span,h1 span{color:#a16ac9}nav{display:flex;gap:14px;align-items:center}button{font:inherit;font-weight:800;color:inherit;cursor:pointer;border:2px solid var(--ink);border-radius:9px;background:var(--paper)}button:focus-visible,a:focus-visible{outline:3px solid #7550ab;outline-offset:4px}button:active{transform:translateY(2px)}nav button{font-size:15px;background:none;border:0;padding:9px 15px;display:flex;gap:7px;align-items:center}.nav-active{background:#ebdaf8;border:1.5px solid var(--ink);box-shadow:2px 2px var(--ink)}button svg,.roundmeta svg,.locked svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.intro{padding:33px 0 24px}.eyebrow,.tag,.locked{font:800 12px/1.15 "Courier New",monospace;letter-spacing:1.1px}.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow i{width:9px;height:9px;border:1.5px solid var(--ink);background:#a9d6a4;border-radius:50%}h1,h2,h3,p{margin:0}h1,h2,h3,.idle strong{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;letter-spacing:-.06em;font-weight:1000}h1{font-size:clamp(49px,6vw,78px);line-height:1.07;margin:8px 0 6px;position:relative;width:fit-content}.title-star{position:absolute;right:-39px;top:3px;width:31px;height:31px;transform:rotate(12deg);color:#ffd36a}.intro p{font-size:17px;line-height:1.5}.layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(270px,1fr);gap:24px;align-items:start}.panel{border:2px solid var(--ink);border-radius:16px;box-shadow:4px 5px 0 var(--ink);background:var(--paper);overflow:hidden}.prompt{padding:23px 25px 19px;background:#d2b5ef;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}.tag,.locked{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:5px;padding:5px 8px;background:#f8effe}.prompt h2{font-size:clamp(35px,4.1vw,55px);line-height:1.1;margin:8px 0}.roundmeta{display:flex;align-items:center;gap:7px;font-weight:bold;font-size:14px}.roundmeta svg{width:15px;height:15px}#promptArt svg{width:135px;height:108px;display:block}.playbody{padding:18px 21px 14px}.paper{height:clamp(205px,28vh,305px);border:2px dashed #bbadc1;border-radius:10px;background-color:#fffdfb;background-image:radial-gradient(#ccbfcf 1px,transparent 1.2px);background-size:16px 16px;position:relative;isolation:isolate;overflow:hidden}.paper canvas{display:block;width:100%;height:100%;touch-action:auto}.playing canvas{touch-action:none;cursor:crosshair}.idle{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;pointer-events:none}.pencilpic{width:155px;height:90px}.idle strong{font-size:23px;letter-spacing:-1px;margin-top:4px}.idle small{margin-top:4px;font-size:14px;color:#675e6a}.primary,.archive button,#share{display:flex;align-items:center;justify-content:center;gap:9px;min-height:45px;width:100%;box-shadow:2px 3px var(--ink)}.primary{margin-top:15px;background:var(--pink);font-size:19px}.primary:hover{background:#ff83b1}#status{text-align:center;font-size:13px;color:#665b68;line-height:1.4;margin-top:11px}aside{display:grid;gap:19px}.guide,.archive{padding:21px 22px}.guide h3,.archive h3{font-size:26px;line-height:1.08}.guide h3{display:flex;gap:9px;align-items:center}.spark-small{width:27px;height:27px;color:#af89d9}ol{list-style:none;padding:0;margin:18px 0 0}li{display:flex;align-items:flex-start;gap:12px;margin-top:14px}li i{font:900 15px/24px "Courier New",monospace;width:26px;height:26px;flex:none;text-align:center;background:#dfc6f6;border:1.5px solid var(--ink);border-radius:7px;transform:rotate(-5deg)}li:nth-child(2) i{background:#ffc3d9;transform:rotate(4deg)}li:nth-child(3) i{background:#ffdf8d}li strong{font-size:16px}li p,.archive p{font-size:15px;line-height:1.4;margin-top:2px;color:#524751}.archive{background:#ffdf83}.archive-top{display:flex;align-items:flex-start;justify-content:space-between}.folder-art{width:86px;height:51px;margin:-8px 0 3px -5px}.locked{background:#fff0c6;gap:4px;font-size:11px}.locked svg{width:12px;height:12px}.archive p{margin:7px 0 12px}.archive button{background:#fff9e8;min-height:39px;font-size:15px}.archive button svg{width:16px}footer{display:flex;justify-content:space-between;margin:28px 0 15px;color:#645664;font:12px/1.5 "Courier New",monospace}footer em{font-size:18px}dialog{color:var(--ink);background:#fff7e2;border:2px solid;border-radius:15px;box-shadow:5px 6px var(--ink);padding:28px;width:min(400px,90vw)}dialog::backdrop{background:#28182c77}dialog h2{font-size:35px;margin:12px 0}dialog p{line-height:1.5}dialog small{display:block;margin-top:15px}#close{float:right;width:32px;height:32px;font-size:21px;line-height:1}.archive-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #a79686;font-weight:bold}#live{position:absolute;top:10px;left:10px;pointer-events:none;background:#fff4fa;padding:5px 9px;border:1px solid #c7aabd;border-radius:6px;font-size:12px}#share{min-height:36px;margin-top:10px;background:#ede1fa}[hidden]{display:none!important}@media(max-width:790px){.layout{grid-template-columns:minmax(0,1.6fr) minmax(235px,1fr);gap:15px}.header-inner,main{padding-inline:20px}.guide,.archive{padding:17px}.prompt{padding:18px}#promptArt svg{width:95px}.playbody{padding:14px}}@media(max-width:640px){.layout{display:block}aside{margin-top:23px;gap:16px}.header-inner{height:61px}.brand{font-size:20px}.brand>svg{width:33px;margin-right:4px}nav{gap:2px}nav button{padding:7px;font-size:13px}.intro{padding:24px 0 17px}.intro p{font-size:15px}.header-inner,main{padding-inline:15px}.paper{height:230px}.prompt h2{font-size:36px}.prompt{padding:15px}.guide,.archive{padding:20px}footer{gap:15px;font-size:11px}.title-star{width:25px;right:-30px}}
+</style></head>
+<body><svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="spark" viewBox="0 0 40 40"><path d="M19 2l5 13 13 4-13 5-5 14-4-14L2 19l13-4z" fill="currentColor" stroke="#221b28" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9v12H3z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</defs></svg>
+<header><div class="header-inner"><a class="brand" href="./" aria-label="Draw It Blind home"><svg viewBox="0 0 41 38" aria-hidden="true"><path d="M5 11Q16 1 33 8l3 11q-3 10-12 5l-4-3-5 4Q4 31 2 20Z" fill="#c398f4" stroke="currentColor" stroke-width="2.8"/><path d="M7 16q4-6 9 0m8-2q4-6 8-1" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>Draw It Blind<span>.</span></a><nav><button class="nav-active" id="daily">Daily game</button><button id="archiveNav"><svg><use href="#folder"/></svg>Archive</button></nav></div></header>
+<main><section class="intro"><div class="eyebrow"><i></i> DAILY DRAWING GAME</div><h1>Draw It Blind<span>.</span><svg class="title-star"><use href="#spark"/></svg></h1><p>Draw from memory with invisible ink. Let AI judge the result.</p></section>
+<div class="layout"><section class="game panel"><div class="prompt"><div><span class="tag">TODAY’S PROMPT</span><h2 id="promptTitle">Draw a ghost.</h2><div class="roundmeta"><svg><use href="#clock"/></svg>30 seconds <b>·</b> Invisible ink</div></div><div id="promptArt"></div></div>
+<div class="playbody"><div class="paper" id="paper"><canvas id="canvas" aria-label="Drawing area"></canvas><div class="idle" id="idle"><svg class="pencilpic" viewBox="0 0 175 100" aria-hidden="true"><path d="M16 77q-11 15 20 12t28-14q-1-12-15-4t23 16q13 3 21-3" fill="none" stroke="#998da3" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><g transform="rotate(35 103 49)" stroke="#251c2b" stroke-width="3" stroke-linejoin="round"><path d="M93 16q0-6 6-6h9q6 0 6 6v55l-10 19-11-19z" fill="#ff94b7"/><path d="M93 24h21v9H93z" fill="#d9b5ed"/><path d="m93 71 6 2 5-3 5 3 5-2-10 19z" fill="#ffe3b5"/><path d="m101 84 3 6 3-6z" fill="#29212e"/><path d="M99 34v36" stroke-width="2"/></g><use href="#spark" x="135" y="15" width="18" height="18" color="#ffd86c"/><path d="m66 25-6-3m11-3-2-7" stroke="#29212e" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Your blank canvas</strong><small>Start the round to draw blind.</small></div><div id="live" hidden>Invisible ink is on</div></div><button id="action" class="primary"><svg><use href="#pen"/></svg><span>Start drawing</span></button><div id="status" role="status">Your drawing stays hidden until the reveal.</div><button id="share" hidden>Share result</button></div></section>
+<aside><section class="panel guide"><h3><svg class="spark-small"><use href="#spark"/></svg>How to play</h3><ol><li><i>1</i><div><strong>Get your prompt</strong><p>One new object every day.</p></div></li><li><i>2</i><div><strong>Draw it blind</strong><p>You have 30 seconds. Your ink is invisible.</p></div></li><li><i>3</i><div><strong>Reveal your score</strong><p>AI grades your sketch out of 10.</p></div></li></ol></section>
+<section class="panel archive"><div class="archive-top"><svg class="folder-art" viewBox="0 0 110 64" aria-hidden="true"><g stroke="#241d28" stroke-width="2.6" stroke-linejoin="round"><path d="m11 48 2-34 17-2 7 6 30-3-2 36z" fill="#ecaa36"/><path d="m21 43-1-26 33-8 6 29z" fill="#c8a4ee"/><path d="m29 41-2-26 36-3 1 28z" fill="#fff9ee"/><path d="m14 29 59-7-9 31-55 5z" fill="#ffcd58"/><path d="m35 39 10-1" stroke-linecap="round"/></g><use href="#spark" x="77" y="1" width="19" height="19" color="#fff9e8"/></svg><span class="locked"><svg><use href="#lock"/></svg> LOCKED</span></div><h3>Prompt archive</h3><p>Missed a day? Revisit past prompts with a one-time unlock.</p><button id="unlock"><svg><use href="#lock"/></svg>Unlock for £1.99</button></section></aside></div>
+<footer><span>Draw It Blind © 2026</span><span>Made for messy masterpieces <em>✧</em></span></footer></main>
+<dialog id="modal"><button id="close" aria-label="Close archive">×</button><span class="tag">ARCHIVE PREVIEW</span><h2>Prompt archive</h2><p>Past challenges will live here. The planned one-time unlock is £1.99.</p><div id="archiveList"></div><small>Coming soon · Payments are disabled</small></dialog><script>/* Small, offline nearest-neighbour sketch recogniser. Each example is a
+   labelled, procedurally varied line drawing. Distances compare ink in both
+   directions so a scribble covering the target cannot earn a perfect match. */
+(() => {
+  "use strict";
+  const oval = (x, y, rx, ry) => Array.from({length: 27}, (_, i) => {
+    const a = i * Math.PI / 13;
+    return [x + rx * Math.cos(a), y + ry * Math.sin(a)];
+  });
+  const dots = (...centres) => centres.map(([x,y]) => oval(x,y,2,3));
+  const outlines = {
+    ghost: [
+      [[[16,91],[17,49],[18,34],[24,20],[35,10],[47,7],[59,8],[72,15],[81,26],[85,39],[85,87],[74,79],[64,91],[52,79],[42,92],[30,81],[16,91]], ...dots([38,39],[62,39]), oval(50,58,4,6)],
+      [[[9,90],[15,72],[15,47],[19,29],[30,15],[47,10],[64,13],[77,23],[84,39],[82,62],[90,78],[96,84],[80,87],[69,81],[56,91],[40,83],[25,92],[9,90]], ...dots([38,43],[60,43])],
+      [[[6,61],[18,48],[23,29],[34,15],[48,11],[62,14],[74,25],[79,43],[94,57],[87,63],[78,59],[80,86],[66,79],[55,90],[42,80],[29,89],[21,81],[22,57],[12,67],[6,61]], ...dots([39,42],[61,42]), oval(50,57,6,5)]
+    ],
+    cat: [
+      [[[9,53],[15,14],[37,30],[59,28],[84,11],[91,58],[88,72],[76,84],[58,90],[36,89],[18,81],[10,67],[9,53]], ...dots([33,52],[67,52]), [[45,64],[55,64],[50,70],[45,64]], [[25,67],[2,59]],[[25,72],[2,75]],[[76,67],[99,59]],[[76,72],[99,76]]],
+      [[[21,39],[18,9],[37,24],[55,22],[71,8],[72,42],[64,52],[40,57],[27,51],[21,39]],...dots([38,37],[58,37]),[[32,55],[26,75],[29,91],[74,91],[75,71],[66,51]],[[71,84],[84,76],[90,60],[85,52]]]
+    ],
+    house: [
+      [[[5,46],[50,8],[95,46],[5,46]],[[18,46],[18,93],[83,93],[83,46]],[[43,92],[43,65],[59,65],[59,92]],[[25,55],[37,55],[37,68],[25,68],[25,55]]],
+      [[[5,46],[50,7],[94,46]],[[16,38],[16,93],[85,93],[85,38]],[[41,92],[41,66],[61,66],[61,92]],[[67,20],[67,12],[78,12],[78,30]]]
+    ],
+    fish: [
+      [[[10,50],[22,35],[40,26],[57,26],[74,36],[80,48],[97,32],[97,70],[80,54],[69,66],[54,74],[37,73],[19,61],[10,50]], ...dots([30,44]), [[40,30],[46,45],[45,58],[38,70]]],
+      [oval(43,50,36,24),[[78,50],[99,31],[98,70],[78,50]], ...dots([26,45]),[[41,50],[55,42],[49,55],[41,50]]]
+    ],
+    tree: [
+      [[[40,67],[41,92],[59,92],[59,67],[72,68],[85,61],[89,48],[84,38],[77,34],[76,23],[65,17],[58,17],[52,8],[40,10],[33,17],[23,18],[17,28],[17,36],[9,43],[10,56],[18,65],[29,70],[40,67]]],
+      [[[50,6],[27,37],[38,37],[18,61],[31,60],[11,80],[90,80],[69,60],[82,61],[63,37],[74,37],[50,6]],[[43,80],[43,95],[58,95],[58,80]]]
+    ],
+    rocket: [
+      [[[50,5],[62,19],[69,39],[68,62],[59,78],[40,78],[32,62],[31,40],[37,21],[50,5]],oval(50,40,9,9),[[32,52],[18,68],[17,85],[39,72]],[[68,52],[82,68],[83,85],[61,72]],[[41,78],[45,93],[50,86],[55,96],[59,78]]]
+    ],
+    mushroom: [
+      [[[5,54],[12,37],[26,21],[41,14],[52,12],[67,16],[82,28],[92,42],[96,54],[78,59],[47,60],[23,58],[5,54]],[[41,60],[37,89],[42,94],[59,94],[64,89],[58,60]],oval(33,37,6,5),oval(59,25,5,4),oval(72,44,7,5)]
+    ],
+    umbrella: [
+      [[[5,51],[12,33],[24,22],[41,15],[51,13],[69,17],[83,26],[94,42],[96,52],[88,47],[80,46],[72,52],[63,47],[55,46],[49,52],[39,47],[31,46],[23,52],[15,47],[5,51]],[[50,51],[50,82],[48,89],[42,93],[35,91],[31,85]],[[50,13],[50,8]]]
+    ]
+  };
+  const hints = {
+    ghost: 'A rounded head and a wavy hem bring the ghost into focus.',
+    cat: 'Try two pointed ears above the face and whiskers on either side.',
+    house: 'Line up the roof peak with the middle of the walls.',
+    fish: 'Give the fish an oval body and a little triangle for a tail.',
+    tree: 'Picture where the trunk meets the canopy before drawing it.',
+    rocket: 'Aim for a pointed nose and a fin on each side.',
+    mushroom: 'A wide cap above a narrow stalk makes a clear silhouette.',
+    umbrella: 'Pair the curved canopy with a long, hooked handle.'
+  };
+  const size = 23;
+  const cells = size * size;
+  const diagonal = Math.SQRT2;
+  const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
+  function describe(paths) {
+    let xmin = Infinity, ymin = Infinity, xmax = -Infinity, ymax = -Infinity;
+    for (const path of paths) for (const [x,y] of path) {
+      xmin = Math.min(xmin,x); xmax = Math.max(xmax,x);
+      ymin = Math.min(ymin,y); ymax = Math.max(ymax,y);
+    }
+    const w = xmax-xmin, h = ymax-ymin, span = Math.max(w,h);
+    if (!(span > 0)) return null;
+    const ink = new Set();
+    let length = 0;
+    const add = (x,y) => ink.add(Math.round((y-ymin+(span-h)/2)*(size-3)/span+1)*size+
+      Math.round((x-xmin+(span-w)/2)*(size-3)/span+1));
+    for (const path of paths) {
+      if (!path.length) continue;
+      add(...path[0]);
+      for (let i = 1; i < path.length; i++) {
+        const [x,y] = path[i-1], dx=path[i][0]-x, dy=path[i][1]-y;
+        const distance=Math.hypot(dx,dy)/span;
+        length += distance;
+        const steps=Math.min(60,Math.ceil(distance*size*1.8));
+        for (let j=1;j<=steps;j++) add(x+dx*j/steps,y+dy*j/steps);
+      }
+    }
+    const field = new Float32Array(cells).fill(60);
+    for (const i of ink) field[i]=0;
+    for(let i=0;i<cells;i++){
+      const x=i%size;
+      if(x) field[i]=Math.min(field[i],field[i-1]+1);
+      if(i>=size) field[i]=Math.min(field[i],field[i-size]+1,x?field[i-size-1]+diagonal:60,x<size-1?field[i-size+1]+diagonal:60);
+    }
+    for(let i=cells-1;i>=0;i--){
+      const x=i%size;
+      if(x<size-1) field[i]=Math.min(field[i],field[i+1]+1);
+      if(i<cells-size) field[i]=Math.min(field[i],field[i+size]+1,x?field[i+size-1]+diagonal:60,x<size-1?field[i+size+1]+diagonal:60);
+    }
+    return {ink:Array.from(ink),field,length};
+  }
+  let model;
+  function train() {
+    let state=612384;
+    const rand=()=>((state=Math.imul(1664525,state)+1013904223>>>0)/4294967296-.5);
+    return Object.fromEntries(Object.entries(outlines).map(([name, variants]) => {
+      const examples=[];
+      for(let i=0;i<40;i++) {
+        const base=variants[i%variants.length], angle=i<variants.length?0:rand()*(name==='rocket'?1.2:.48);
+        const sx=1+(i<variants.length?0:rand()*.55), flip=(i%2 && ['fish','cat','umbrella'].includes(name))?-1:1;
+        const sample=base.map(path=>{
+          const ox=i<variants.length?0:rand()*7, oy=i<variants.length?0:rand()*7;
+          return path.map(([x,y])=>{
+            const u=(x-50+ox)*sx*flip, v=y-50+oy, wobble=i<variants.length?0:1.8;
+            return [u*Math.cos(angle)-v*Math.sin(angle)+rand()*wobble,u*Math.sin(angle)+v*Math.cos(angle)+rand()*wobble];
+          });
+        });
+        examples.push(describe(sample));
+      }
+      return [name,examples];
+    }));
+  }
+  function distance(a,b) {
+    const mean=(indices,field)=>indices.reduce((sum,i)=>sum+field[i],0)/indices.length;
+    return (mean(a.ink,b.field)+mean(b.ink,a.field))/2;
+  }
+  function grade(prompt, strokes) {
+    const name=String(prompt).toLowerCase().trim();
+    if(!Object.hasOwn(outlines,name)) throw new Error('Unknown drawing prompt');
+    const paths=strokes.map(s=>(s.points||s).map(p=>[p.x??p[0],p.y??p[1]]).filter(p=>p.every(Number.isFinite)));
+    const sketch=describe(paths);
+    if(!sketch || sketch.ink.length<4) return {score:0,feedback:'The judge needs a few lines to recognise your drawing.'};
+    model??=train();
+    const ranks=Object.entries(model).map(([label,examples])=>{
+      const neighbours=examples.map(sample=>({d:distance(sketch,sample),sample})).sort((a,b)=>a.d-b.d).slice(0,3);
+      return {label,loss:neighbours.reduce((s,n)=>s+n.d,0)/3, length:neighbours[0].sample.length};
+    }).sort((a,b)=>a.loss-b.loss);
+    const target=ranks.find(r=>r.label===name);
+    const rival=ranks.find(r=>r.label!==name);
+    const fit=Math.exp(-.52*target.loss);
+    const confidence=1/(1+Math.exp(-3.4*(rival.loss-target.loss)));
+    // Reasonable contour complexity rewards clear silhouettes. Minute taps
+    // are supported for eyes; stroke count and drawing speed are irrelevant.
+    const ratio=sketch.length/target.length;
+    const clarity=Math.exp(-.60*Math.max(0,Math.abs(Math.log(ratio))-.40));
+    const score=Math.round(100*clamp(fit*(.77+.23*confidence)*(.67+.33*clarity),0,1))/10;
+    const feedback=score>=8?'The silhouette reads clearly, and the details land in the right places.':
+      score>=6.5?'The main shape comes through. '+hints[name]:hints[name];
+    return {score,feedback};
+  }
+  window.BlindJudge={prompts:Object.keys(outlines),grade};
+})();
+</script><script>'use strict';
+const $ = id => document.getElementById(id);
+const prompts = BlindJudge.prompts;
+const dayMs = 86400000;
+const firstDay = Date.UTC(2026, 10, 28);
+function promptFor(date) {
+  const day = Math.floor((date - firstDay) / dayMs);
+  return prompts[((day % prompts.length) + prompts.length) % prompts.length];
+}
+const pictures = {
+ ghost:'<path d="M31 80q10-17 9-37 0-24 22-28 24-3 29 20 2 16 14 25 4 4-1 7l-10 0q-2 18-11 10l-7-5q-7 18-16 6l-4-5q-10 14-15 4l-3-3q-11 13-7 6z"/><g fill="#2b2232" stroke="none"><ellipse cx="59" cy="42" rx="3.7" ry="6"/><ellipse cx="76" cy="40" rx="3.7" ry="6"/><ellipse cx="68" cy="54" rx="3" ry="3.9"/></g><path d="m49 51 5-1m27-3 5-1" stroke="#f5a6c0" stroke-width="4"/>',
+ cat:'<path d="M30 64l2-43 20 13q12-5 23 0l21-15-1 43q-3 27-33 27T30 64z"/><path d="m46 53 3 1m28-1 3-1m-21 9 5 4 5-5m-6 6q-3 9-9 5m9-5q2 8 8 5" fill="none"/>',
+ house:'<path d="M34 47l30-26 30 26v38H34z" fill="#f9ca98"/><path d="m24 50 39-36 39 34-7 6-32-28-32 30z" fill="#fb94ae"/><path d="M56 85V64h15v21M40 53h10v10H40z"/>',
+ fish:'<path d="M30 52q33-42 57-8l19-14-1 40-19-12Q59 93 30 52z" fill="#ffbd91"/><circle cx="48" cy="48" r="3" fill="#29202a"/><path d="M60 39q11 13 0 27" fill="none"/>',
+ tree:'<path d="M57 56h14v32H57z" fill="#c59368"/><path d="M39 65q-20-8-7-27 2-16 19-15 17-22 32 0 23 2 18 23 6 24-20 22z" fill="#a9d39d"/>',
+ rocket:'<path d="m49 65-15 5 7-21 15-4m15 18 5 17 13-22-6-12" fill="#fb9db8"/><path d="M46 61q7-33 46-45 1 35-29 57z"/><circle cx="72" cy="39" r="8" fill="#b9a3ee"/><path d="m46 70-8 16 17-10" fill="#ffcb58"/>',
+ mushroom:'<path d="m55 55-4 21q10 16 27 3l-6-25z"/><path d="M26 55q2-31 34-39 29-4 44 33-25 17-78 6z" fill="#ff99af"/><circle cx="51" cy="42" r="5"/><circle cx="76" cy="32" r="5"/>',
+ umbrella:'<path d="M61 48v26q0 17 13 12 5-2 4-9" fill="none"/><path d="M23 54q6-31 39-37 33 3 40 36-10-7-20 0-11-9-20 0-11-8-21 0-9-7-18 1z" fill="#ffb1c6"/>'
+};
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+let mode='ready', strokes=[], current=null, until=0, ticker, roundDate, subject, result, activePointer=null;
+function syncPrompt(){
+  roundDate = new Date().toISOString().slice(0,10);
+  subject = promptFor(Date.parse(roundDate));
+  $('promptTitle').textContent = 'Draw '+(subject==='umbrella'?'an ':'a ')+subject+'.';
+  $('promptArt').innerHTML = '<svg viewBox="0 0 130 100" aria-hidden="true"><g transform="rotate(9 65 51)" fill="#554262" stroke="#493951" stroke-width="8" stroke-linejoin="round"><g transform="translate(1 4)">'+pictures[subject].split('/>')[0]+'/></g></g><g transform="rotate(9 65 51)" stroke="#302437" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="#fffcf5">'+pictures[subject]+'</g><use href="#spark" x="10" y="18" width="19" height="19" color="#fff1a4"/><use href="#spark" x="105" y="62" width="15" height="15" color="#ffd670"/><path d="m105 30 7-6m-4 13 8-1" stroke="#493752" stroke-width="2.3" stroke-linecap="round"/></svg>';
+}
+function fit(){
+  const r=canvas.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);
+  if(mode==='done') paint(1);
+}
+new ResizeObserver(fit).observe(canvas);
+let drawW=1, drawH=1;
+function paint(fraction){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const scale=Math.min(canvas.width/drawW,canvas.height/drawH);
+  ctx.save();ctx.translate((canvas.width-drawW*scale)/2,(canvas.height-drawH*scale)/2);ctx.scale(scale,scale);
+  ctx.lineWidth=3.6;ctx.strokeStyle='#302439';ctx.fillStyle='#302439';ctx.lineCap='round';ctx.lineJoin='round';
+  let count=Math.ceil(strokes.reduce((sum,s)=>sum+s.length,0)*fraction);
+  for(const stroke of strokes){if(count<=0)break;const n=Math.min(count,stroke.length);count-=n;ctx.beginPath();ctx.moveTo(stroke[0].x,stroke[0].y);for(let i=1;i<n;i++)ctx.lineTo(stroke[i].x,stroke[i].y);ctx.stroke();if(n===1){ctx.beginPath();ctx.arc(stroke[0].x,stroke[0].y,1.8,0,Math.PI*2);ctx.fill()}}
+  ctx.restore();
+}
+function point(e){const r=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(drawW,(e.clientX-r.left)*drawW/r.width)),y:Math.max(0,Math.min(drawH,(e.clientY-r.top)*drawH/r.height))}}
+canvas.onpointerdown=e=>{if(mode!=='playing'||activePointer!==null||e.button!==0)return;if(performance.now()>=until){finish();return}activePointer=e.pointerId;current=[point(e)];strokes.push(current);canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(current&&activePointer===e.pointerId){if(performance.now()>=until){finish();return}current.push(point(e))}};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(activePointer===e.pointerId){current=null;activePointer=null}};
+function start(){
+  syncPrompt();mode='playing';strokes=[];current=null;activePointer=null;result=null;
+  ({width:drawW,height:drawH}=canvas.getBoundingClientRect());ctx.clearRect(0,0,canvas.width,canvas.height);
+  $('idle').hidden=true;$('live').hidden=false;$('paper').classList.add('playing');$('share').hidden=true;
+  $('action').querySelector('span').textContent='Reveal drawing';$('action').querySelector('use').setAttribute('href','#eye');
+  until=performance.now()+30000;
+  const tick=()=>{const left=Math.ceil((until-performance.now())/1000);if(left<=0){finish();return}$('live').textContent=left+'s · Invisible ink';$('status').textContent='Draw with your finger, mouse or pen.'};
+  tick();ticker=setInterval(tick,160);
+}
+function finish(){
+  if(mode!=='playing')return;clearInterval(ticker);current=null;activePointer=null;mode='reveal';$('live').hidden=true;$('paper').classList.remove('playing');$('action').disabled=true;
+  $('action').querySelector('span').textContent='Revealing…';$('status').textContent='Judging your sketch…';
+  result=BlindJudge.grade(subject,strokes);const began=performance.now();
+  function animate(t){const f=Math.min(1,(t-began)/650);paint(f);if(f<1)requestAnimationFrame(animate);else showResult()}
+  requestAnimationFrame(animate);
+}
+function showResult(){
+  mode='done';$('action').disabled=false;$('action').querySelector('use').setAttribute('href','#pen');$('action').querySelector('span').textContent='Draw again';$('status').textContent=result.feedback;$('live').textContent='AI score  '+result.score+' / 10';$('live').hidden=false;$('share').textContent='Share result';$('share').hidden=false;
+}
+$('action').onclick=()=>mode==='playing'?finish():start();
+$('share').onclick=async()=>{
+  const card=document.createElement('canvas');card.width=900;card.height=720;
+  const c=card.getContext('2d');c.fillStyle='#f9eafa';c.fillRect(0,0,900,720);
+  c.fillStyle='#281f2d';c.font='bold 48px sans-serif';c.fillText('Draw It Blind.',38,70);
+  c.font='22px monospace';c.fillText(roundDate,690,65);
+  c.fillStyle='#fffdfa';c.fillRect(35,100,830,470);
+  const ratio=Math.min(790/canvas.width,430/canvas.height);
+  const w=canvas.width*ratio,h=canvas.height*ratio;c.drawImage(canvas,450-w/2,335-h/2,w,h);
+  c.fillStyle='#281f2d';c.font='bold 40px sans-serif';c.fillText(subject[0].toUpperCase()+subject.slice(1),38,640);
+  c.font='bold 38px sans-serif';c.textAlign='right';c.fillText('AI score  '+result.score+'/10',860,640);
+  const blob=await new Promise(resolve=>card.toBlob(resolve));if(!blob)return;
+  const file=new File([blob],'draw-it-blind-'+roundDate+'.png',{type:'image/png'});
+  if(navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file],title:'Draw It Blind',text:'Can you beat my '+result.score+'/10?' });return}catch(e){if(e.name==='AbortError')return}
+  }
+  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('share').textContent='Scorecard downloaded!';
+};
+const modal=$('modal');
+function archive(){$('archiveList').replaceChildren();for(let i=1;i<=3;i++){const d=Date.now()-i*dayMs;const row=document.createElement('div');row.className='archive-row';const name=promptFor(d);row.innerHTML='<span>'+name[0].toUpperCase()+name.slice(1)+'</span><small>'+new Date(d).toLocaleDateString('en-GB',{month:'short',day:'numeric',timeZone:'UTC'})+'</small>';$('archiveList').append(row)}modal.showModal()}
+$('unlock').onclick=$('archiveNav').onclick=archive;$('close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal&&!e.target.matches(':hover'))modal.close()};
+$('daily').onclick=()=>{$('action').focus({preventScroll:true});$('promptTitle').scrollIntoView({block:'nearest',behavior:'smooth'})};
+syncPrompt();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='playing'&&performance.now()>=until)finish();if(!document.hidden&&mode==='ready')syncPrompt()});
+</script></body></html>
